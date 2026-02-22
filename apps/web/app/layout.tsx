@@ -4,6 +4,7 @@ import { ClerkProvider } from "@clerk/nextjs"
 import "@workspace/ui/globals.css"
 import { Providers } from "@/components/providers"
 
+
 const fontSans = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -27,7 +28,10 @@ export default function RootLayout({
         <ClerkProvider>
 
         <Providers>
+          
+
           {children}
+          
         </Providers>
         </ClerkProvider>
       </body>

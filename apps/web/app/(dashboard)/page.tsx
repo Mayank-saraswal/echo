@@ -1,7 +1,7 @@
 "use client"
 
 import { Authenticated, Unauthenticated } from "convex/react"
-import { SignInButton, UserButton } from "@clerk/nextjs"
+import { OrganizationSwitcher, SignInButton, UserButton } from "@clerk/nextjs"
 
 import { useMutation, useQuery } from "convex/react"
 import { api } from "@workspace/backend/_generated/api"
@@ -22,6 +22,7 @@ export default function Page() {
             app/web
           </p>
           <UserButton />
+          <OrganizationSwitcher hidePersonal/>
           
           <Button onClick={() => addUser()}>Add User</Button>
           <div className="max-w-sm w-full mx-auto gap">

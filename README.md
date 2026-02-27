@@ -1,31 +1,88 @@
-# shadcn/ui monorepo template
+# Echo Hackathon
 
-This template is for creating a monorepo with shadcn/ui.
+A modern full-stack monorepo built with Next.js, Convex, Clerk, and shadcn/ui.
 
-## Usage
+## 🚀 Tech Stack
+
+- **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
+- **Backend & Database:** [Convex](https://convex.dev/)
+- **Authentication:** [Clerk](https://clerk.com/)
+- **UI Components:** [shadcn/ui](https://ui.shadcn.com/)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **Monorepo Tooling:** [Turborepo](https://turbo.build/) & [pnpm](https://pnpm.io/) workspaces
+
+## 📁 Project Structure
+
+This monorepo uses pnpm workspaces and Turborepo to manage multiple applications and shared packages.
+
+### Apps
+- `apps/web`: The main Next.js web application.
+- `apps/widget`: A secondary Next.js application (e.g., an embeddable widget).
+
+### Packages
+- `packages/backend`: Convex backend schema, functions, and auth configuration.
+- `packages/ui`: Shared React components built with shadcn/ui and Tailwind CSS.
+- `packages/math`: Shared utility functions.
+- `packages/eslint-config`: Shared ESLint configurations.
+- `packages/typescript-config`: Shared TypeScript configurations.
+
+## 🛠️ Getting Started
+
+### Prerequisites
+
+- Node.js (>= 20)
+- pnpm (>= 10)
+
+### Installation
+
+1. Clone the repository and install dependencies:
 
 ```bash
-pnpm dlx shadcn@latest init
+pnpm install
 ```
 
-## Adding components
+2. Set up environment variables:
+   - You will need Convex and Clerk API keys. Ensure you have the appropriate `.env.local` files set up in `apps/web` and `packages/backend`.
 
-To add components to your app, run the following command at the root of your `web` app:
+### Development
+
+To start the development servers for all apps and packages, run:
 
 ```bash
-pnpm dlx shadcn@latest add button -c apps/web
+pnpm dev
 ```
 
-This will place the ui components in the `packages/ui/src/components` directory.
+This will start:
+- The Next.js web app on `http://localhost:3000`
+- The Convex development server
 
-## Tailwind
+### Building
 
-Your `tailwind.config.ts` and `globals.css` are already set up to use the components from the `ui` package.
+To build all apps and packages for production:
 
-## Using components
+```bash
+pnpm build
+```
 
-To use the components in your app, import them from the `ui` package.
+## 🧩 Adding UI Components
+
+This project uses a shared `ui` package for shadcn/ui components. To add a new component, run the following command from the root of the workspace:
+
+```bash
+pnpm dlx shadcn@latest add [component-name] -c apps/web
+```
+
+This will place the UI components in the `packages/ui/src/components` directory, making them available to all apps in the monorepo.
+
+To use a component in your app:
 
 ```tsx
 import { Button } from "@workspace/ui/components/button"
 ```
+
+## 📜 Scripts
+
+- `pnpm dev`: Starts the development server for all apps.
+- `pnpm build`: Builds all apps and packages.
+- `pnpm lint`: Runs ESLint across the workspace.
+- `pnpm format`: Formats code using Prettier.
